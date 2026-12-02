@@ -98,6 +98,9 @@ if (process.env.DATABASE_URL) {
     return pool.query('ALTER TABLE respostas ADD COLUMN IF NOT EXISTS cpf TEXT');
   }).then(() => {
     return pool.query('CREATE TABLE IF NOT EXISTS refazer_liberado (cpf TEXT PRIMARY KEY, criado_em TIMESTAMPTZ DEFAULT now())');
+  }).then(() => {
+    // Convites: pré-cadastro de candidato (e-mail + case escolhido) com token no link.
+    return pool.query('CREATE TABLE IF NOT EXISTS convites (token TEXT PRIMARY KEY, email TEXT, case_key TEXT, nome TEXT, criado_em TIMESTAMPTZ DEFAULT now())');
   }).then(() => console.log('Postgres pronto.'))
     .catch(e => console.error('Erro ao iniciar o banco:', e.message));
 } else {
@@ -141,6 +144,36 @@ async function consumirLiberacao(cpf) {
   cpf = normCpf(cpf); if (!cpf) return;
   if (pool) { await pool.query('DELETE FROM refazer_liberado WHERE cpf=$1', [cpf]); }
   else { fileWriteAllow(fileReadAllow().filter(x => x !== cpf)); }
+}
+
+/* ---------------- Convites (pré-cadastro: e-mail + case escolhido) ---------------- */
+const crypto = require('crypto');
+const CONVFILE = path.join(__dirname, 'convites.json');
+function fileReadConv() { try { return JSON.parse(fs.readFileSync(CONVFILE, 'utf8')); } catch (e) { return {}; } }
+function fileWriteConv(o) { fs.writeFileSync(CONVFILE, JSON.stringify(o)); }
+const CASES_VALIDOS = { aquisicao: 1, retencao: 1, monetizacao: 1 };
+function genToken() { return crypto.randomBytes(9).toString('hex'); }   // 18 hex ~ curto e único
+async function criarConvite(email, caseKey, nome) {
+  email = String(email || '').trim();
+  caseKey = String(caseKey || '').trim().toLowerCase();
+  if (!CASES_VALIDOS[caseKey]) throw new Error('case inválido');
+  const token = genToken();
+  if (pool) {
+    await pool.query('INSERT INTO convites (token,email,case_key,nome) VALUES ($1,$2,$3,$4)', [token, email, caseKey, nome || '']);
+  } else {
+    const o = fileReadConv(); o[token] = { email: email, caseKey: caseKey, nome: nome || '' }; fileWriteConv(o);
+  }
+  return token;
+}
+async function lerConvite(token) {
+  token = String(token || '').trim();
+  if (!token) return null;
+  if (pool) {
+    const r = await pool.query('SELECT email, case_key, nome FROM convites WHERE token=$1 LIMIT 1', [token]);
+    if (!r.rowCount) return null;
+    return { email: r.rows[0].email, caseKey: r.rows[0].case_key, nome: r.rows[0].nome };
+  }
+  const o = fileReadConv(); return o[token] || null;
 }
 
 async function saveResposta(p) {
@@ -223,6 +256,29 @@ app.post('/api/liberar-refazer', auth, async (req, res) => {
     res.json({ ok: true });
   } catch (e) {
     res.status(500).json({ ok: false, erro: String(e) });
+  }
+});
+
+// Cria um convite (protegido) — o avaliador pré-cadastra e-mail + case e recebe o token do link.
+app.post('/api/convite', auth, async (req, res) => {
+  try {
+    let body = req.body;
+    if (typeof body === 'string') body = JSON.parse(body || '{}');
+    const token = await criarConvite(body && body.email, body && body.caseKey, body && body.nome);
+    res.json({ ok: true, token: token });
+  } catch (e) {
+    res.status(400).json({ ok: false, erro: String(e && e.message || e) });
+  }
+});
+
+// Lê um convite (público) — o link do candidato traz o token; devolve e-mail e case.
+app.get('/api/convite', async (req, res) => {
+  try {
+    const c = await lerConvite(req.query && req.query.token);
+    if (!c) return res.json({ ok: false });
+    res.json({ ok: true, email: c.email, caseKey: c.caseKey, nome: c.nome });
+  } catch (e) {
+    res.status(400).json({ ok: false, erro: String(e) });
   }
 });
 
