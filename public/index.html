@@ -645,7 +645,7 @@
       </div>
 
       <div class="btns" style="margin-top:28px">
-        <button class="btn btn-primary" onclick="go('s-case-intro')">Começar os desafios
+        <button class="btn btn-primary" onclick="startAssignedCase()">Começar os desafios
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08131f" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
         </button>
         <button class="btn btn-ghost" onclick="go(state.inExperience?'s-b9':'s-cover')">Voltar</button>
@@ -735,6 +735,48 @@
       <div class="footer-nav">
         <button class="btn btn-ghost" onclick="go('s-case2-intro')">Voltar</button>
         <button class="btn btn-primary" id="case2Finish" disabled onclick="finalizeCase2()">Finalizar</button>
+      </div>
+    </section>
+
+    <!-- ============ CASE 3 · INTRO (Monetização) ============ -->
+    <section class="screen" id="s-case3-intro">
+      <div class="eyebrow">Case 3</div>
+      <h2>Monetização e curiosidade</h2>
+      <p class="lead muted">Último desafio. A ETUS gera receita recomendando produtos financeiros (cartões, empréstimos) e anúncios para a audiência. Para isso funcionar, é essencial <b style="color:var(--accent);font-weight:600">acompanhar o que muda no mundo</b> e entender o porquê das coisas.</p>
+      <div class="goldbox" style="background:rgba(37,217,122,.07);border-color:rgba(37,217,122,.25);color:#CFF6EE;margin-top:18px">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#25D97A" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v6M12 16h.01" stroke-linecap="round"/></svg>
+        <div>São <b>3 perguntas abertas</b>, sem resposta certa. Queremos conhecer a sua curiosidade e a sua forma de pensar. Responda com calma e com exemplos reais.</div>
+      </div>
+      <div class="btns" style="margin-top:24px">
+        <button class="btn btn-primary" onclick="beginCase3()">Começar o case 3
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#08131f" stroke-width="2.4"><path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- ============ CASE 3 · PERGUNTAS (Monetização) ============ -->
+    <section class="screen" id="s-case3">
+      <div class="qhead"><span class="qbadge">Case 3</span><span class="qmeta">Monetização · Curiosidade e visão de mundo</span></div>
+      <h2 style="margin:6px 0 4px">O mundo muda. Você acompanha?</h2>
+      <p class="muted small" id="case3Progress" style="margin-bottom:2px">Respondidas: <b>0</b> de 3</p>
+      <p class="small" style="color:var(--muted-2);margin-bottom:6px">🔒 Copiar e colar ficam desativados e trocas de tela são registradas.</p>
+
+      <div class="qwrap" style="margin-top:14px"><div class="qnum"><i>1</i></div>
+        <div class="prompt-box">Conte uma <b>notícia recente</b> (dos últimos meses) sobre economia, finanças, tecnologia ou comportamento de consumo que chamou a sua atenção. O que te fez reparar nela e o que você acha que ela muda na vida das pessoas ou dos negócios?</div>
+        <textarea id="m1" oninput="case3Check()" placeholder="A notícia, por que te chamou atenção e o que você acha que ela muda..."></textarea></div>
+
+      <!-- CENÁRIO DE NOTÍCIA ATUAL — pode trocar este texto quando quiser atualizar o contexto -->
+      <div class="qwrap"><div class="qnum"><i>2</i></div>
+        <div class="prompt-box">Hoje os <b>juros estão altos</b> e muita gente está mais cautelosa para se endividar. Imagine que, por causa disso, as recomendações de cartão e empréstimo da ETUS começam a <b>converter bem menos</b>. O que te daria vontade de investigar para entender o porquê? Por onde você começaria?</div>
+        <textarea id="m2" oninput="case3Check()" placeholder="O que você investigaria, em qual ordem e por quê..."></textarea></div>
+
+      <div class="qwrap"><div class="qnum"><i>3</i></div>
+        <div class="prompt-box">No seu dia a dia, como você se mantém <b>curioso(a)</b> e por dentro do que acontece no mundo e no mercado? Dê um <b>exemplo concreto</b> de algo que você foi atrás de entender por conta própria, sem ninguém pedir.</div>
+        <textarea id="m3" oninput="case3Check()" placeholder="Como você se mantém curioso(a) e um exemplo real..."></textarea></div>
+
+      <div class="footer-nav">
+        <button class="btn btn-ghost" onclick="go('s-case3-intro')">Voltar</button>
+        <button class="btn btn-primary" id="case3Finish" disabled onclick="finalizeCase3()">Finalizar</button>
       </div>
     </section>
 
@@ -926,6 +968,25 @@
         <div style="display:flex;gap:10px;flex-wrap:wrap">
           <button class="btn btn-ghost" style="border-color:rgba(255,126,107,.4);color:#FF9c8c" onclick="deleteAll()">🗑 Apagar respostas (teste)</button>
         </div>
+      </div>
+
+      <!-- Pré-cadastro: escolher o case e gerar o link do candidato -->
+      <div style="margin:10px 0 16px;padding:16px 18px;border:1px solid rgba(37,217,122,.3);border-radius:14px;background:rgba(37,217,122,.05)">
+        <div style="font-weight:700;color:var(--accent);margin-bottom:4px">Convidar candidato</div>
+        <div class="small muted" style="margin-bottom:12px">Pré-cadastre o e-mail e escolha o case. O candidato faz o teste geral + só o case escolhido.</div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:flex-end">
+          <div style="flex:1;min-width:200px"><label class="small muted" style="display:block;margin-bottom:4px">E-mail do candidato *</label><input id="invEmail" type="email" autocomplete="off" placeholder="candidato@email.com" style="width:100%"></div>
+          <div style="flex:1;min-width:160px"><label class="small muted" style="display:block;margin-bottom:4px">Nome (opcional)</label><input id="invNome" type="text" autocomplete="off" placeholder="Nome do candidato" style="width:100%"></div>
+          <div style="min-width:170px"><label class="small muted" style="display:block;margin-bottom:4px">Case a aplicar *</label>
+            <select id="invCase" style="width:100%;padding:11px 12px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);color:var(--txt)">
+              <option value="aquisicao">Aquisição (Case 1)</option>
+              <option value="retencao">Retenção (Case 2)</option>
+              <option value="monetizacao">Monetização (Case 3)</option>
+            </select>
+          </div>
+          <button class="btn btn-primary" onclick="gerarConvite()">Gerar link</button>
+        </div>
+        <div id="invResult" style="margin-top:12px"></div>
       </div>
       <div style="margin:12px 0 4px;display:flex;gap:10px;flex-wrap:wrap;align-items:center">
         <button class="btn btn-ghost" onclick="loadFromServer()">
@@ -1177,6 +1238,69 @@ function identifyCheck(){
 }
 function startCaseStandalone(){ state.inExperience=false; go('s-case-intro'); }
 function goToCase(){ go('s-cases-intro'); }
+
+/* ====== Convites: o candidato faz o GERAL + só o case escolhido pelo RH ====== */
+const CASE_INTROS={aquisicao:'s-case-intro', retencao:'s-case2-intro', monetizacao:'s-case3-intro'};
+const CASE_NOMES={aquisicao:'Aquisição', retencao:'Retenção', monetizacao:'Monetização'};
+/* Após o geral, vai para o case atribuído (ou para o Case 1 quando não há atribuição). */
+function startAssignedCase(){ go(CASE_INTROS[state.assignedCase] || 's-case-intro'); }
+/* Animação de processamento e destino. */
+function procTo(steps, dest){
+  go('s-proc-case');
+  var list=document.getElementById('procListCase'); var i=0; if(list) list.textContent=steps[0];
+  var intv=setInterval(function(){ i++; if(i<steps.length){ if(list) list.textContent=steps[i]; } else { clearInterval(intv); go(dest); } },700);
+}
+/* Encerra o teste completo: registra o tempo, envia e mostra o resultado. */
+function finishExperience(){
+  stampDuration(); submitToDatabase();
+  procTo(["Lendo suas respostas…","Avaliando o seu raciocínio…","Conectando com os pilares da ETUS…","Montando o seu resultado…"], 's-report-candidate');
+}
+
+/* Lê o convite do link (?c=token) e aplica e-mail travado + case escolhido. */
+async function applyInvite(){
+  try{
+    var u=new URL(location.href);
+    var tok=u.searchParams.get('c');
+    var cp=(u.searchParams.get('case')||'').toLowerCase();
+    if(tok && apiMode()){
+      var r=await fetch('/api/convite?token='+encodeURIComponent(tok));
+      var j=await r.json();
+      if(j && j.ok){ state.assignedCase=(j.caseKey||'').toLowerCase()||null; state.inviteEmail=j.email||''; state.inviteName=j.nome||''; }
+    } else if(CASE_INTROS[cp]){ state.assignedCase=cp; }
+    if(state.inviteEmail){
+      var e=document.getElementById('candEmail');
+      if(e){ e.value=state.inviteEmail; e.readOnly=true; e.style.opacity='.8'; }
+      state.candEmail=state.inviteEmail;
+    }
+    if(state.inviteName){ var n=document.getElementById('candNome'); if(n && !n.value) n.value=state.inviteName; state.candNome=state.inviteName; }
+    if(typeof identifyCheck==='function') identifyCheck();
+  }catch(e){}
+}
+
+/* Avaliador gera o link de convite (e-mail + case). */
+async function gerarConvite(){
+  var email=(document.getElementById('invEmail').value||'').trim();
+  var nome=(document.getElementById('invNome').value||'').trim();
+  var caseKey=document.getElementById('invCase').value;
+  var box=document.getElementById('invResult');
+  if(!/.+@.+\..+/.test(email)){ box.innerHTML='<span class="small" style="color:var(--coral)">Digite um e-mail válido.</span>'; return; }
+  try{
+    var r=await fetch('/api/convite',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({email:email,caseKey:caseKey,nome:nome})});
+    var j=await r.json();
+    if(!j || !j.ok){ box.innerHTML='<span class="small" style="color:var(--coral)">Não consegui gerar. Verifique o login.</span>'; return; }
+    var link=location.origin+'/?c='+j.token;
+    box.innerHTML='<div class="small muted" style="margin-bottom:6px">Link para <b style="color:#EAF0FA">'+(nome||email)+'</b> · case <b style="color:var(--accent)">'+CASE_NOMES[caseKey]+'</b>:</div>'
+      +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><input id="invLink" readonly value="'+link+'" style="flex:1;min-width:240px;font-size:.85rem" onclick="this.select()">'
+      +'<button class="btn btn-ghost" onclick="copiarConvite()">Copiar link</button></div>';
+  }catch(e){ box.innerHTML='<span class="small" style="color:var(--coral)">Não consegui gerar. Verifique o login.</span>'; }
+}
+function copiarConvite(){
+  var el=document.getElementById('invLink'); if(!el) return;
+  el.select();
+  try{ navigator.clipboard.writeText(el.value); }catch(e){ try{ document.execCommand('copy'); }catch(e2){} }
+  flashOK('Link copiado! Agora é só enviar ao candidato.');
+}
+
 function finishBlock(to){ go(to); }
 function restart(){ location.reload(); }
 
@@ -1484,7 +1608,7 @@ function renderTrainings(){
 
 /* ============ INTEGRIDADE (anti-cola / troca de tela) ============ */
 const proctor={active:false,pasteBlocked:0,tabAway:0,_last:0};
-const TEST_SCREENS=['s-case','s-case2','s-b1','s-b3','s-b4','s-b5','s-b6','s-b9'];
+const TEST_SCREENS=['s-case','s-case2','s-case3','s-b1','s-b3','s-b4','s-b5','s-b6','s-b9'];
 function proctorOn(){ proctor.active=true; }
 function proctorOff(){ proctor.active=false; }
 let toastT=null;
@@ -1543,11 +1667,10 @@ function finalizeCase(){
   state.caseFlags=flags;
   state.caseIndex=Math.max(10,Math.round(state.caseQuality*100));
   state.caseHip=countItems('cq1'); state.caseQ=Math.min(countItems('cq3'),10);
-  clearInterval(caseTimerInt); go('s-proc-case');
-  if(!state.inExperience) stampDuration();   /* fim do teste no fluxo de case único */
-  const steps=["Lendo suas hipóteses…","Avaliando a priorização…","Analisando as perguntas que você faria…","Medindo clareza e simplificação…","Montando a leitura de aptidão…"];
-  const list=document.getElementById('procListCase'); let i=0; list.textContent=steps[0];
-  const int=setInterval(()=>{ i++; if(i<steps.length) list.textContent=steps[i]; else { clearInterval(int); go(state.inExperience?'s-case2-intro':'s-case-report'); } },700);
+  clearInterval(caseTimerInt);
+  if(!state.inExperience){ stampDuration(); procTo(["Lendo suas hipóteses…","Avaliando a priorização…","Analisando as perguntas que você faria…","Medindo clareza e simplificação…","Montando a leitura de aptidão…"],'s-case-report'); return; }
+  if(state.assignedCase){ finishExperience(); return; }   /* case único: encerra aqui */
+  procTo(["Lendo suas hipóteses…","Avaliando a priorização…","Analisando as perguntas que você faria…","Medindo clareza e simplificação…","Seguindo para o próximo desafio…"],'s-case2-intro');
 }
 const CASE_GRID=[
   ["Curiosidade","Faz boas perguntas antes de responder",82],
@@ -1620,13 +1743,27 @@ function finalizeCase2(){
   let sum=0; const flags=[];
   CASE2_FIELDS.forEach(id=>{ const q=answerQuality(document.getElementById(id).value); sum+=q; if(q<0.3) flags.push(CASE2_LABELS[id]); });
   state.case2Quality=sum/CASE2_FIELDS.length; state.case2Flags=flags;
-  stampDuration();   /* fim do teste completo: registra o tempo total antes de enviar */
-  submitToDatabase();
-  clearInterval(case2TimerInt); go('s-proc-case');
-  const steps=["Lendo suas respostas do case 2…","Avaliando segmentação e lógica…","Analisando comunicação e testes…","Verificando priorização e postura…","Montando o seu resultado…"];
-  const list=document.getElementById('procListCase'); let i=0; list.textContent=steps[0];
-  const int=setInterval(()=>{ i++; if(i<steps.length) list.textContent=steps[i]; else { clearInterval(int); go('s-report-candidate'); } },700);
+  clearInterval(case2TimerInt);
+  if(state.assignedCase){ finishExperience(); return; }   /* case único: encerra aqui */
+  go('s-case3-intro');   /* fluxo completo: segue para o Case 3 (Monetização) */
 }
+
+/* ============ CASE 3 · Monetização (curiosidade) ============ */
+const CASE3_FIELDS=['m1','m2','m3'];
+const CASE3_LABELS={m1:'Notícia que te chamou atenção',m2:'Juros altos e queda nas recomendações',m3:'Como se mantém curioso(a)'};
+function beginCase3(){ go('s-case3'); case3Check(); }
+function case3Check(){
+  let done=0; CASE3_FIELDS.forEach(id=>{ const v=document.getElementById(id); if(v && v.value.trim().length>=15) done++; });
+  const p=document.getElementById('case3Progress'); if(p) p.innerHTML='Respondidas: <b>'+done+'</b> de 3';
+  const btn=document.getElementById('case3Finish'); if(btn) btn.disabled = done<CASE3_FIELDS.length;
+}
+function finalizeCase3(){
+  let sum=0; const flags=[];
+  CASE3_FIELDS.forEach(id=>{ const q=answerQuality(document.getElementById(id).value); sum+=q; if(q<0.3) flags.push(CASE3_LABELS[id]); });
+  state.case3Quality=sum/CASE3_FIELDS.length; state.case3Flags=flags;
+  finishExperience();
+}
+
 
 /* ============ RESPOSTAS DO AVALIADO (captura + exportação) ============ */
 function _ta(id){ const el=document.getElementById(id); return (el && el.value.trim()) ? el.value.trim() : '(em branco)'; }
@@ -1661,11 +1798,20 @@ function transcriptData(){
   o.push(['…por quê', _ta('b9atext')]);
   o.push(['Informação privilegiada — escolha', _mcq('b9b')]);
   o.push(['…por quê', _ta('b9btext')]);
-  o.push(['__Case prático','']);
-  const cl={cq1:'Hipóteses',cq2:'Priorização (3 + porquê)',cq3:'Perguntas ao dono',cq4:'Mudaria uma coisa',cq5:'Depois de uma semana',cq6:'Explicar para a avó',cq7:'"Não sabemos o problema"',cq9:'Cálculo (CTR/conversão/custo)',cq8:'Diante da planilha'};
-  ['cq1','cq2','cq3','cq4','cq5','cq6','cq7','cq9','cq8'].forEach(id=>o.push([cl[id], _ta(id)]));
-  o.push(['__Case 2','']);
-  CASE2_FIELDS.forEach(id=>o.push([CASE2_LABELS[id], _ta(id)]));
+  var ac=state.assignedCase;   // em modo convite, inclui só o case aplicado
+  if(!ac || ac==='aquisicao'){
+    o.push(['__Case prático','']);
+    const cl={cq1:'Hipóteses',cq2:'Priorização (3 + porquê)',cq3:'Perguntas ao dono',cq4:'Mudaria uma coisa',cq5:'Depois de uma semana',cq6:'Explicar para a avó',cq7:'"Não sabemos o problema"',cq9:'Cálculo (CTR/conversão/custo)',cq8:'Diante da planilha'};
+    ['cq1','cq2','cq3','cq4','cq5','cq6','cq7','cq9','cq8'].forEach(id=>o.push([cl[id], _ta(id)]));
+  }
+  if(!ac || ac==='retencao'){
+    o.push(['__Case 2 — Retenção','']);
+    CASE2_FIELDS.forEach(id=>o.push([CASE2_LABELS[id], _ta(id)]));
+  }
+  if(!ac || ac==='monetizacao'){
+    o.push(['__Case 3 — Monetização','']);
+    CASE3_FIELDS.forEach(id=>o.push([CASE3_LABELS[id], _ta(id)]));
+  }
   return o;
 }
 function downloadTranscript(){
@@ -1717,6 +1863,15 @@ var PERGUNTAS = {
   'Informação privilegiada — escolha':'Um colega te passa, sem querer, uma informação que poderia te dar vantagem numa avaliação interna. Ninguém saberá se você usar. O que você faz?',
   '…por quê':'E o mais importante: por quê? Explique o raciocínio da sua escolha.',
   'Q1 · Hipóteses':'Liste o maior número possível de hipóteses para o anúncio não estar vendendo. Não se preocupe em acertar; quanto mais hipóteses relevantes, melhor.',
+  'Hipóteses':'Liste o maior número possível de hipóteses para o anúncio não estar vendendo. Não se preocupe em acertar; quanto mais hipóteses relevantes, melhor.',
+  'Priorização (3 + porquê)':'Você só pode investigar 3 coisas primeiro. Quais seriam? E por quê?',
+  'Perguntas ao dono':'Você pode conversar com o dono da empresa por 5 minutos. Liste até 10 perguntas que faria.',
+  'Mudaria uma coisa':'Você pode mudar apenas UMA coisa. O que mudaria primeiro? Explique.',
+  'Depois de uma semana':'Passou uma semana e nada mudou. O que você faria agora?',
+  'Explicar para a avó':'Explique, como se estivesse falando para a sua avó: o que é um anúncio na internet e por que algumas pessoas compram e outras não?',
+  '"Não sabemos o problema"':'Seu gestor diz: "Não sabemos onde está o problema." O que você faria?',
+  'Cálculo (CTR/conversão/custo)':'Usando os números do anúncio (120.000 pessoas, 2.800 cliques, 4 compras, R$ 2.000 investidos, produto a R$ 149), calcule e mostre as contas: a) taxa de cliques; b) taxa de conversão; c) custo por venda. Depois, em uma frase: o que mais te preocupa nesses números?',
+  'Diante da planilha':'Você recebeu uma planilha enorme, com dezenas de números que nunca viu antes. O que faria antes de sair tomando decisões?',
   'Q2 · Priorização':'Você só pode investigar 3 coisas primeiro. Quais seriam? E por quê?',
   'Q3 · Perguntas':'Você pode conversar com o dono da empresa por 5 minutos. Liste até 10 perguntas que faria.',
   'Q4 · Decisão':'Você pode mudar apenas UMA coisa. O que mudaria primeiro? Explique.',
@@ -1736,7 +1891,10 @@ var PERGUNTAS = {
   'T5 · Checklist antes de enviar':'Antes de apertar o botão "Enviar" em uma campanha de e-mail para milhares de pessoas, qual checklist pessoal você faria para garantir que nenhum erro seja disparado?',
   'T5 · Ordem das 3 tarefas':'Três tarefas no dia: (a) ajustar um erro de digitação em um e-mail que sai daqui a 3 dias; (b) resolver uma automação disparando e-mails duplicados agora; (c) montar o relatório da semana passada. Em qual ordem você executaria e por quê?',
   'T6 · Aprender ferramenta nova':'Como você costuma se organizar para aprender a mexer em um sistema ou ferramenta interna complexa que nunca viu antes?',
-  'T6 · Algo que não saiu como esperado':'A área de Retenção exige testes constantes e nem toda ideia dá certo. Conte uma situação em que algo que você planejou não saiu como o esperado. Como você reagiu e o que aprendeu?'
+  'T6 · Algo que não saiu como esperado':'A área de Retenção exige testes constantes e nem toda ideia dá certo. Conte uma situação em que algo que você planejou não saiu como o esperado. Como você reagiu e o que aprendeu?',
+  'Notícia que te chamou atenção':'Conte uma notícia recente (dos últimos meses) sobre economia, finanças, tecnologia ou comportamento de consumo que chamou a sua atenção. O que te fez reparar nela e o que você acha que ela muda na vida das pessoas ou dos negócios?',
+  'Juros altos e queda nas recomendações':'Hoje os juros estão altos e muita gente está mais cautelosa para se endividar. Imagine que, por causa disso, as recomendações de cartão e empréstimo da ETUS começam a converter bem menos. O que te daria vontade de investigar para entender o porquê? Por onde você começaria?',
+  'Como se mantém curioso(a)':'No seu dia a dia, como você se mantém curioso(a) e por dentro do que acontece no mundo e no mercado? Dê um exemplo concreto de algo que você foi atrás de entender por conta própria, sem ninguém pedir.'
 };
 function perguntaDe(label){ return PERGUNTAS[label] || label; }
 
@@ -1873,7 +2031,7 @@ function deleteAll(){
   if(!confirm('Apagar TODAS as respostas do servidor? Isso não pode ser desfeito. Use só para limpar dados de teste.')) return;
   fetch(DB_LIST_URL,{method:'DELETE'}).then(function(r){return r.json();}).then(function(){ state.serverList=[]; renderServerList(); state.importedTranscript=null; state.importedMeta=null; state.importedAval=''; renderAnswers(); flashOK('Respostas apagadas.'); }).catch(function(){ flashProctor('Não consegui apagar. Verifique o login.'); });
 }
-function viewServer(i){ const c=(state.serverList||[])[i]; if(!c) return; state.importedTranscript=c.rows||[]; state.importedName=c.nome||'Colaborador'; state.importedMeta={data:c.data,inicio:c.inicio,email:c.email,cpf:c.cpf,indiceCase:c.indiceCase,indiceCase2:c.indiceCase2,integridade:c.integridade,tempoTotalSeg:c.tempoTotalSeg,aderenciaEtus:c.aderenciaEtus}; state.importedAval=c.avaliacaoIA||''; renderAnswers(); }
+function viewServer(i){ const c=(state.serverList||[])[i]; if(!c) return; state.importedTranscript=c.rows||[]; state.importedName=c.nome||'Colaborador'; state.importedMeta={data:c.data,inicio:c.inicio,email:c.email,cpf:c.cpf,indiceCase:c.indiceCase,indiceCase2:c.indiceCase2,integridade:c.integridade,tempoTotalSeg:c.tempoTotalSeg,aderenciaEtus:c.aderenciaEtus,assignedCase:c.assignedCase}; state.importedAval=c.avaliacaoIA||''; renderAnswers(); }
 function downloadDataFile(){
   const blob=new Blob([JSON.stringify(exportPayload())],{type:'application/json;charset=utf-8'});
   const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
@@ -1941,8 +2099,10 @@ function renderAnswers(){
     + '<button class="btn btn-primary" onclick="gerarPDF()"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#08131f" stroke-width="2.2" style="vertical-align:-2px;margin-right:4px"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" stroke-linecap="round" stroke-linejoin="round"/></svg>Baixar PDF</button>'
     + '</div>';
   if(m){
+    var CN={aquisicao:'Aquisição',retencao:'Retenção',monetizacao:'Monetização'};
     head+='<div class="casekpis" style="margin-bottom:18px">'
       +(m.cpf?'<div class="k"><b>'+fmtCpf(m.cpf)+'</b><span>CPF</span></div>':'')
+      +(m.assignedCase?'<div class="k"><b style="color:var(--accent)">'+(CN[m.assignedCase]||m.assignedCase)+'</b><span>Case aplicado</span></div>':'')
       +'<div class="k"><b>'+(m.inicio||'—')+'</b><span>Início do preenchimento</span></div>'
       +'<div class="k"><b>'+(m.data||'—')+'</b><span>Conclusão</span></div>'
       +'<div class="k"><b>'+fmtDur(m.tempoTotalSeg)+'</b><span>Tempo de preenchimento</span></div>'
@@ -1989,6 +2149,7 @@ function buildPayload(){
     indiceCase: state.caseIndex||'',
     indiceCase2: (state.case2Quality!=null)? Math.round(state.case2Quality*100):'',
     tempoTotalSeg: state.durationSec||'',   // tempo de preenchimento, em segundos
+    assignedCase: state.assignedCase||'',   // case escolhido pelo RH (quando veio por convite)
     integridade: { tabAway: proctor.tabAway||0, pasteBlocked: proctor.pasteBlocked||0 }  // trocas de tela e colagens bloqueadas
   };
 }
@@ -2017,7 +2178,9 @@ function setDbStatus(){
 /* ============ INIT ============ */
 ['b1a','b1b','b6a','b6b','b9a','b9b'].forEach(renderMCQ);
 shuffleRanks(); renderRankAll(); renderInvAll(); renderDataChart(); renderFunnel(); refreshRoleUI(); initProctor();
+applyInvite();   // aplica convite do link (?c=token): e-mail travado + case escolhido
 </script>
+
 
 <script>
 /* Colaborador: sem acesso ao painel do avaliador */
